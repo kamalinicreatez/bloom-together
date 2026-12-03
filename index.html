@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom Together – Grow Your Flowers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:opsz,wght@9..144,600..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+  <h1 id="title" aria-label="Bloom Together">Bloom Together</h1>
+
+  <!-- PAGE 1: WELCOME -->
+  <section id="pw" class="page">
+    <div class="panel welcome">
+      <div class="big" aria-hidden="true"><span>🌷</span><span>🌸</span><span>🌼</span></div>
+      <p class="sub">Anyone can draw a flower, plant it, and watch it grow.</p>
+      <div class="steps"><div><i>01</i>DRAW ✏️</div><div><i>02</i>PLANT 🌱</div><div><i>03</i>EXPLORE 🦋</div></div>
+      <div class="row"><button class="cta" id="w2d">Start drawing ✏️</button><button class="btn" id="w2g">Visit the garden 🦋</button></div>
+      
+    </div>
+  </section>
+
+  <!-- PAGE 2: DRAW -->
+  <section id="pd" class="page" hidden>
+    <div class="panel studio">
+      <h2>Draw your flower</h2>
+      <p class="sub">Pick a colour, then colour in the petals 🎨</p>
+      <span class="lab">Style</span>
+      <div class="row" id="modes">
+        <button class="btn on" data-m="outline">Flower outline</button>
+        <button class="btn" data-m="free">Own sketch</button>
+      </div>
+      <div id="outwrap"><span class="lab">Choose an outline</span><div class="row" id="outs"></div></div>
+      <div class="stage">
+        <div id="swatches" aria-label="Flower colours"></div>
+        <div class="cvwrap"><canvas id="cv" aria-label="Flower drawing canvas"></canvas><canvas id="gd"></canvas></div>
+        <div class="row col" id="tools">
+          <button class="btn sm tool" data-tool="pencil">Pencil</button>
+          <button class="btn sm tool on" data-tool="brush">Brush</button>
+          <button class="btn sm tool" data-tool="eraser">Eraser</button>
+          <button class="btn sm" id="clear">Clear</button>
+        </div>
+        <div class="below">
+          <div class="ctl">
+            <button class="btn sm" id="undo" aria-label="Undo" disabled>Undo</button>
+            <button class="btn sm" id="redo" aria-label="Redo" disabled>Redo</button>
+          </div>
+          <div class="ctl"><input type="range" id="size" min="3" max="40" value="14" aria-label="Brush size"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:20px"><button class="cta" id="plant" disabled>Plant my flower 🌱</button></div>
+      <div class="row" style="margin-top:16px"><button class="btn sm" id="d2w">← Back</button><button class="btn sm" id="d2g">Show the garden</button></div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: GARDEN -->
+  <section id="pg" class="page" hidden>
+    <div class="bar">
+      <p class="sub" style="margin:4px 0">Flowers planted: <b id="count">0</b></p>
+      <button class="btn sm" id="g2d">Draw a flower ✏️</button>
+      
+    </div>
+    <p class="sub" style="margin:2px 0 8px">Drag the garden to look around · tap a flower to see it bigger</p>
+    <div class="garden" id="garden">
+      <div class="world"><div class="island"></div><div id="plants"></div></div>
+      <div class="hint" id="hint">Your garden is waiting for its first flower 🌱</div>
+      <div class="fly" style="left:12%;top:18%;--t:11s"><span>🦋</span></div>
+      <div class="fly" style="left:40%;top:8%;--t:14s;animation-delay:-5s"><span>🦋</span></div>
+      <div class="fly" style="left:6%;top:48%;--t:17s;animation-delay:-9s"><span>🦋</span></div>
+    </div>
+  </section>
+</div>
+<footer>© 2026 randomzzx_web | Made with ♡ by Kamalini</footer>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
